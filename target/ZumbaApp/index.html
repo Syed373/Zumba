@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zumba Management System</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        .container {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 50px 60px;
+            width: 600px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+        h1 { font-size: 2rem; margin-bottom: 8px; color: #e94560; }
+        p.subtitle { color: #aaa; margin-bottom: 40px; font-size: 0.95rem; }
+        .section { margin-bottom: 30px; text-align: left; }
+        .section h2 { font-size: 1rem; color: #7ec8e3; text-transform: uppercase;
+                      letter-spacing: 2px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; }
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        a.btn {
+            display: block;
+            padding: 12px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            transition: transform 0.15s, opacity 0.15s;
+        }
+        a.btn:hover { transform: translateY(-2px); opacity: 0.9; }
+        .btn-blue  { background: #0f3460; color: #7ec8e3; border: 1px solid #7ec8e3; }
+        .btn-red   { background: #3d0c11; color: #e94560; border: 1px solid #e94560; }
+        .btn-green { background: #0d3d1f; color: #4ade80; border: 1px solid #4ade80; }
+        .btn-view  { background: #1a1a2e; color: #facc15; border: 1px solid #facc15; }
+        .full { grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎵 Zumba Manager</h1>
+    <p class="subtitle">Manage batches and participants for Rohit's Zumba classes</p>
+
+    <!-- Batch Section -->
+    <div class="section">
+        <h2>📦 Batches</h2>
+        <div class="btn-grid">
+            <a class="btn btn-green" href="add-batch.html">+ Add Batch</a>
+            <a class="btn btn-view"  href="BatchController?action=list">View All Batches</a>
+        </div>
+    </div>
+
+    <!-- Participant Section -->
+    <div class="section">
+        <h2>👤 Participants</h2>
+        <div class="btn-grid">
+            <a class="btn btn-blue"  href="add-participant.html">+ Enroll Participant</a>
+            <a class="btn btn-view"  href="ParticipantController?action=list">View All Participants</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

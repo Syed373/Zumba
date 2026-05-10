@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Batch</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f3460; min-height: 100vh;
+               display: flex; align-items: center; justify-content: center; }
+        .card { background: #fff; border-radius: 16px; padding: 40px; width: 420px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        h2 { color: #0f3460; margin-bottom: 24px; font-size: 1.5rem; }
+        label { display: block; font-size: 0.85rem; color: #555; margin-bottom: 4px; font-weight: 600; }
+        input, select {
+            width: 100%; padding: 10px 14px; border: 2px solid #e0e0e0;
+            border-radius: 8px; font-size: 0.95rem; margin-bottom: 18px;
+            transition: border-color 0.2s; outline: none;
+        }
+        input:focus, select:focus { border-color: #0f3460; }
+        button {
+            width: 100%; padding: 12px; background: #e94560; color: #fff;
+            border: none; border-radius: 8px; font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: background 0.2s;
+        }
+        button:hover { background: #c73652; }
+        .back { display: block; text-align: center; margin-top: 14px;
+                color: #0f3460; text-decoration: none; font-size: 0.9rem; }
+        .back:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>📦 Add New Batch</h2>
+    <!-- POSTs to BatchServlet with action=add -->
+    <form action="BatchController" method="post">
+        <input type="hidden" name="action" value="add">
+
+        <label for="batchName">Batch Name</label>
+        <input type="text" id="batchName" name="batchName" placeholder="e.g. Batch A" required>
+
+        <label for="timing">Timing</label>
+        <select id="timing" name="timing" required>
+            <option value="">-- Select Timing --</option>
+            <option value="Morning 6:00 AM">Morning 6:00 AM</option>
+            <option value="Morning 8:00 AM">Morning 8:00 AM</option>
+            <option value="Evening 5:00 PM">Evening 5:00 PM</option>
+            <option value="Evening 7:00 PM">Evening 7:00 PM</option>
+        </select>
+
+        <label for="capacity">Capacity</label>
+        <input type="number" id="capacity" name="capacity" placeholder="e.g. 20" min="1" max="100" required>
+
+        <button type="submit">Add Batch</button>
+    </form>
+    <a class="back" href="index.html">← Back to Home</a>
+</div>
+</body>
+</html>
